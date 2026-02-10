@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Job Detector</title>
+    <style>
+        /* Root and fonts */
+        :root{
+            --bg1: #0f0420; 	 	/* very dark purple */
+            --bg2: #23123a; 	 	/* dark purple */
+            --accent: #6ce3ff; 	/* cyan-ish glow */
+            --button: #39c1ff; 	/* button blue */
+            --muted: #9aa3b2;
+            --card: rgba(255,255,255,0.03);
+        }
+
+        /* Base */
+        * { box-sizing: border-box; }
+
+        /* ---------------------------------------------------------------------- */
+        /* UPDATED BODY STYLE: Incorporates Image, Gradient, and Centering */
+        /* ---------------------------------------------------------------------- */
+        body.dark-bg {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #e8eef8;
+            
+            /* 1. BACKGROUND IMAGE & GRADIENT */
+            background-color: var(--bg1); /* Fallback color */
+            background-image: 
+                url('../static/img/binary_grid.jpg'), 
+                linear-gradient(180deg, var(--bg1), var(--bg2)); /* Layer image and gradient */
+            
+            /* 2. IMAGE PROPERTIES */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            
+            /* 3. LAYOUT & CENTERING (Allows content to flow top-to-bottom) */
+            
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* Top centered page title */
+        .top-title {
+            text-align:center;
+            font-weight:700;
+            font-size:2.2rem;
+            padding:14px 10px 0 10px;
+            color:#ffffff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 40px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .navbar.small { padding:12px 30px; }
+
+        .nav-left { display:flex; align-items:center; gap:14px; }
+        .logo { height:40px; width:auto; }
+        .brand { font-weight:700; letter-spacing:1px; font-size:1rem; color:#ffffff; }
+        .brand-title {
+            font-weight:700;
+            letter-spacing:0.5px;
+            font-size:1.95rem;
+            color:#ffffff;
+            position:absolute;
+            left:50%;
+            transform:translateX(-50%);
+            text-align:center;
+        }
+
+        .nav-links { list-style:none; display:flex; gap:14px; align-items:center; margin:0; padding:0; }
+        .nav-links a { color:rgba(255,255,255,0.85); text-decoration:none; font-weight:500; }
+        .btn { background:var(--button); color:#ffffff; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; transition: all 0.2s ease-in-out; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(57,193,255,0.12); }
+        .btn-outline { background: transparent; border:1px solid rgba(255,255,255,0.08); color: #dfe9f5; padding:8px 12px; border-radius:10px; transition: all 0.2s ease-in-out; }
+
+        /* HERO (kept, but not used on this page) */
+        .hero {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:64px 6%;
+            gap:30px;
+        }
+        .hero-left { flex:1.1; max-width:720px; }
+        .hero-right { flex:0.9; display:flex; align-items:center; justify-content:center; }
+
+        .hero-left h1 {
+            font-size:2.3rem;
+            margin:0 0 6px 0;
+            line-height:1.0;
+            font-weight:700;
+            color: #f7fbff;
+        }
+        .hero-left .accent { color: var(--accent); }
+
+        .hero-sub { color: rgba(255,255,255,0.75); margin-bottom:18px; font-size:1.2rem; }
+
+        /* stylized glowing card on right */
+        .glow-card {
+            width:320px;
+            height:240px;
+            border-radius:20px;
+            position:relative;
+            background: radial-gradient(ellipse at center, rgba(108,227,255,0.06), rgba(255,255,255,0.01));
+            box-shadow: 0 20px 60px rgba(7,10,20,0.6), inset 0 0 40px rgba(108,227,255,0.02);
+        }
+        .circle-big {
+            position:absolute; left:50%; top:36%; transform:translate(-50%,-50%);
+            width:120px; height:120px; border-radius:50%;
+            background: linear-gradient(180deg, rgba(108,227,255,0.12), rgba(57,193,255,0.08));
+            box-shadow: 0 12px 40px rgba(57,193,255,0.18);
+        }
+        .chip { width:60px; height:36px; border-radius:8px; position:absolute; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+        .chip-1 { left:18%; top:18%; transform: rotate(-8deg); }
+        .chip-2 { right:14%; top:18%; transform: rotate(6deg); }
+        .chip-3 { left:24%; bottom:10%; transform: rotate(3deg); }
+
+        /* CHECK JOB CARD (kept, used for predict.html/results.html) */
+        .check-job { padding:40px 6%; }
+        .card {
+            background: var(--card);
+            padding:26px;
+            border-radius:14px;
+            max-width:1000px;
+            margin:0 auto;
+            box-shadow: 0 20px 50px rgba(3,6,15,0.6);
+        }
+        .card h2 { margin-top:0; color:#fff; }
+
+        /* form styles */
+        .job-form input[type="text"], .job-form textarea, .job-form select, 
+        .job-form input[type="email"], .job-form input[type="password"], .job-form input[type="url"] {
+            width:100%;
+            padding:12px 14px;
+            border-radius:8px;
+            background: rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.2);
+            color:#ffffff;
+            margin-bottom:12px;
+            font-size:1rem;
+        }
+        .job-form input::placeholder,
+        .job-form textarea::placeholder {
+            color: rgba(255,255,255,0.9);
+        }
+        .job-form select option { color: #000; }
+        .job-form textarea { min-height:90px; resize:vertical; }
+
+        /* two-column rows */
+        .row { display:flex; gap:12px; }
+        .row input, .row select { flex:1; }
+
+        /* buttons on form */
+        .submit { margin-top:6px; padding:12px 20px; }
+
+        /* features (kept for index.html) */
+        .features { padding:60px 6%; text-align:center; }
+        .features h2 { color:var(--accent); margin-bottom:22px; }
+        .features-grid { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
+        .feature-card { background: rgba(255,255,255,0.02); padding:20px; border-radius:12px; width:260px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .feature-card h3 { margin-top:0; color:#fff; }
+
+        /* about and footer */
+        .about { padding:40px 6%; text-align:center; color:rgba(255,255,255,0.8); }
+        .about h2 { color: #ffffff; }
+        .about ul { list-style:none; padding:0; text-align:left; margin: 0 auto; max-width: 500px; }
+        .about li { margin-bottom: 10px; }
+        footer { padding:22px; text-align:center; color:rgba(255,255,255,0.6); border-top:1px solid rgba(255,255,255,0.03); }
+
+        /* login/signup containers */
+        .login-container, .signup-container {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 10;
+            color: #e8eef8; 
+        }
+        .login-container h1, .signup-container h1 { color: var(--accent); }
+        .login-container label, .signup-container label { color: #dfe9f5; }
+        
+        /* login box (old fixed box) */
+        .login-box {
+            position: fixed;
+            right:28px;
+            top:78px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            padding:16px;
+            border-radius:10px;
+            width:280px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            z-index: 100;
+        }
+        .login-box h3 { margin:0 0 8px 0; color:#fff; }
+        .login-box input { width:100%; padding:10px; margin-bottom:8px; border-radius:8px; background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); color:#eef7ff; }
+        .login-box .helper { font-size:0.8rem; color:rgba(255,255,255,0.55); margin-top:8px; }
+
+        /* hidden helper */
+        .hidden { display:none; }
+
+        /* toast */
+        .toast {
+            position: fixed;
+            left:50%;
+            transform: translateX(-50%);
+            bottom:20px;
+            background: linear-gradient(90deg, rgba(60,158,255,0.1), rgba(108,227,255,0.06));
+            color: #eaffff;
+            padding:12px 18px;
+            border-radius:10px;
+            border:1px solid rgba(108,227,255,0.12);
+            box-shadow: 0 12px 40px rgba(57,193,255,0.08);
+            z-index:200;
+        }
+
+        /* System Status */
+        .system-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+        .status-indicator {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .status-indicator.success {
+            background: rgba(0, 200, 83, 0.2);
+            color: #00c853;
+            border: 1px solid rgba(0, 200, 83, 0.3);
+        }
+        .status-indicator.warning {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        /* RESULTS PAGE */
+        .result-page { padding:60px 6%; display:flex; justify-content:center; align-items:center; min-height:60vh; }
+        .result-card { 
+            background: rgba(255,255,255,0.02); 
+            padding:30px; 
+            border-radius:12px; 
+            text-align:center; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            max-width: 800px;
+            width: 100%;
+        }
+        .result-box { 
+            font-size:1.6rem; 
+            padding:16px; 
+            margin:18px 0; 
+            border-radius:8px; 
+            background: rgba(255,255,255,0.02); 
+            color:#fff; 
+        }
+
+        .model-status {
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .confidence-score {
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .analysis-section {
+            margin-top: 30px;
+            text-align: left;
+            background: rgba(255,255,255,0.02);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .analysis-section h3 {
+            color: var(--accent);
+            margin-top: 0;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .analysis-item {
+            margin-bottom: 20px;
+        }
+
+        .analysis-item h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .analysis-item ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .analysis-item li {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 5px;
+        }
+
+        .analysis-item p {
+            color: rgba(255,255,255,0.8);
+            margin: 5px 0;
+        }
+
+        .action-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Advanced Analysis Styles */
+        .warning-text {
+            color: #ff6b6b;
+            font-weight: 600;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .field-analysis {
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .field-analysis h5 {
+            color: var(--accent);
+            margin: 0 0 10px 0;
+            font-size: 1rem;
+        }
+
+        .field-analysis p {
+            margin: 5px 0;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Sentiment indicators */
+        .sentiment-positive {
+            color: #4caf50;
+        }
+
+        .sentiment-negative {
+            color: #f44336;
+        }
+
+        .sentiment-neutral {
+            color: #ff9800;
+        }
+
+        /* Print styles */
+        @media print {
+            .system-status,
+            .action-buttons button,
+            .navbar {
+                display: none !important;
+            }
+            
+            .result-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+
+        /* layouts for smaller screens */
+        @media (max-width:900px) {
+            .hero { flex-direction:column; padding:36px 6%;}
+            .hero-left h1 { font-size:2.2rem; text-align:center; }
+            .hero-right { margin-top:20px; }
+            .row { flex-direction:column; }
+            .nav-links { display:flex; gap:8px; }
+            .login-box { right:12px; top:84px; width:92%; left:4%; transform:none; }
+        }
+    </style>
+</head>
+<body class="dark-bg">
+
+    <div class="navbar small">
+        <div class="nav-left">
+            <a href="{{ url_for('home') }}" class="brand">Job Detector</a>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('log_in') }}" class="btn">Log In</a>
+        </div>
+    </div>
+    
+    <h1 class="top-title">About This Project</h1>
+
+    <div class="about" style="max-width:800px; margin: 30px auto;">
+        <p>
+            This project, developed as a final-year engineering endeavor, provides a robust, data-driven analysis of job postings to identify potential scams and fraudulent listings. It combines modern web technologies with core data analysis principles to enhance online safety.
+        </p>
+
+        <h2>Technology & Methods</h2>
+        <p>
+            The application analyzes job content—retrieved via web scraping—and applies multiple layers of analysis:
+        </p>
+        <ul style="list-style:none; padding:0; text-align:left; margin: 0 auto; max-width: 500px;">
+            <li style="margin-bottom:10px;">• Web Scraping: Uses Python libraries like `requests` and `BeautifulSoup` to fetch and extract critical text from job board URLs.</li>
+            <li style="margin-bottom:10px;">• Heuristic Analysis: Scans the text for high-risk red flags and suspicious keywords (e.g., 'upfront payment', 'crypto', 'no experience') using regular expressions.</li>
+            <li style="margin-bottom:10px;">• Scoring: Generates a confidence score to quantify the risk level of the posting.</li>
+            <li style="margin-bottom:10px;">• Backend: Built using the Flask framework with user credentials managed via a CSV database.</li>
+        </ul>
+
+        <p style="margin-top:30px;">
+            <a href="{{ url_for('home') }}" class="btn-outline">Return to Home</a>
+        </p>
+    </div>
+
+    <footer>
+        &copy; {{ current_year }} Fake Job Post Detector.
+    </footer>
+
+</body>
+</html>

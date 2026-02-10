@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Result - Fake Job Detection</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+  <link href="{{ url_for('static', filename='css/style.css') }}?v=3" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-bg">
+  <nav class="navbar small">
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='images/pro-logo.svg') }}" alt="logo" class="logo" onerror="this.style.display='none'">
+      <div class="brand">FAKE JOB DETECTION</div>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('predict_page') }}" class="btn btn-outline">Check Another</a>
+    </div>
+  </nav>
+
+  <main class="result-page">
+    <div class="result-card">
+      <h2>Prediction Result</h2>
+      
+      {% if model_status %}
+      <div class="model-status">
+        <small>{{ model_status }}</small>
+      </div>
+      {% endif %}
+      
+      {% if confidence %}
+      <div class="confidence-score">
+        <span>Confidence: {{ "%.1f"|format(confidence) }}%</span>
+      </div>
+      {% endif %}
+      
+      <div class="result-box">
+        {{ result }}
+      </div>
+      
+      {% if analysis %}
+      <div class="analysis-section">
+        <h3>Analysis Details</h3>
+        
+        {% if analysis.sentiment_analysis %}
+        <div class="analysis-item">
+          <h4>📈 Sentiment Analysis:</h4>
+          <p><strong>TextBlob Sentiment:</strong> {{ "%.3f"|format(analysis.sentiment_analysis.textblob_sentiment) }}</p>
+          <p><strong>VADER Sentiment:</strong> {{ "%.3f"|format(analysis.sentiment_analysis.vader_sentiment) }}</p>
+          <p><strong>Category:</strong> {{ analysis.sentiment_analysis.sentiment_category }}</p>
+          {% if analysis.sentiment_analysis.is_suspicious_sentiment %}
+          <p class="warning-text">⚠️ Suspicious sentiment detected (overly positive)</p>
+          {% endif %}
+          
+          {% if analysis.sentiment_analysis.named_entities %}
+          <h5>🏷️ Named Entities:</h5>
+          <ul>
+            {% for entity, label in analysis.sentiment_analysis.named_entities %}
+            <li>{{ entity }} ({{ label }})</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endif %}
+        
+        {% if analysis.ml_prediction %}
+        <div class="analysis-item">
+          <h4>🤖 ML Model Details:</h4>
+          <p><strong>Model Used:</strong> {{ analysis.ml_prediction.model_used }}</p>
+          <p><strong>Prediction:</strong> {{ analysis.ml_prediction.prediction }}</p>
+          {% if analysis.ml_prediction.probability %}
+          <p><strong>Probabilities:</strong> Legit: {{ "%.3f"|format(analysis.ml_prediction.probability[0]) }}, Fake: {{ "%.3f"|format(analysis.ml_prediction.probability[1]) }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+        
+        {% if analysis.basic_analysis %}
+          {% set basic = analysis.basic_analysis %}
+        {% else %}
+          {% set basic = analysis %}
+        {% endif %}
+        
+        {% if basic.red_flags %}
+        <div class="analysis-item">
+          <h4>🚨 Red Flags Detected:</h4>
+          <ul>
+            {% for flag in basic.red_flags %}
+            <li>{{ flag }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        
+        {% if basic.suspicious_words %}
+        <div class="analysis-item">
+          <h4>⚠️ Suspicious Terms:</h4>
+          <ul>
+            {% for word in basic.suspicious_words %}
+            <li>{{ word }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        
+        <div class="analysis-item">
+          <h4>📊 Text Statistics:</h4>
+          <p>Text Length: {{ basic.text_length }} characters</p>
+          <p>Word Count: {{ basic.word_count }} words</p>
+        </div>
+        
+        {% if analysis.field_analysis %}
+        <div class="analysis-item">
+          <h4>📋 Field-by-Field Analysis:</h4>
+          {% for field, field_data in analysis.field_analysis.items() %}
+            {% if field_data.text_length > 0 %}
+            <div class="field-analysis">
+              <h5>{{ field|title }}:</h5>
+              <p>Length: {{ field_data.text_length }} chars, Words: {{ field_data.word_count }}</p>
+              <p>Sentiment: {{ field_data.sentiment_category }} ({{ "%.3f"|format(field_data.vader_sentiment) }})</p>
+              {% if field_data.is_suspicious %}
+              <p class="warning-text">⚠️ Suspicious content detected</p>
+              {% endif %}
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+      
+      <div class="action-buttons">
+        <a href="{{ url_for('predict_page') }}" class="btn">🔙 Check Another Job</a>
+        <button onclick="window.print()" class="btn btn-outline">🖨️ Print Report</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Fake Job Detection System</p>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

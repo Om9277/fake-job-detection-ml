@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="256" height="64" viewBox="0 0 256 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="256" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6C5CE7"/>
+      <stop offset="1" stop-color="#00CEC9"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield icon -->
+  <g transform="translate(8,8)">
+    <path d="M24 0L40 6V26C40 37 32 46 24 48C16 46 8 37 8 26V6L24 0Z" fill="url(#grad)"/>
+    <path d="M17 24l5 5 9-11" stroke="#0E0E12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Wordmark removed as per request -->
+</svg>
+

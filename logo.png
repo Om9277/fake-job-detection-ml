@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  width="256"
+  height="256"
+  role="img"
+  aria-label="Verified document with magnifying glass logo"
+>
+  <style>
+    /* easy theme variables */
+    :root{
+      --stroke:#263238;           /* dark outline */
+      --doc-fill:#ffffff;        /* document background */
+      --line:#7b8a94;            /* text lines on doc */
+      --shield:#42b983;          /* green shield */
+      --check:#ffffff;           /* checkmark color */
+      --x-red:#ef5350;           /* fraud X */
+      --glass-shadow:rgba(38,50,56,0.08);
+    }
+  </style>
+
+  <!-- Document (left) -->
+  <g transform="translate(24,24)">
+    <path
+      d="M64 32 H288 L320 64 V384 A24 24 0 0 1 296 408 H72 A24 24 0 0 1 48 384 V56 A8 8 0 0 1 56 48 Z"
+      fill="var(--doc-fill)"
+      stroke="var(--stroke)"
+      stroke-width="12"
+      stroke-linejoin="round"
+    />
+    <!-- folded corner -->
+    <path
+      d="M288 32 L320 64 L288 64 Z"
+      fill="none"
+      stroke="var(--stroke)"
+      stroke-width="12"
+      stroke-linejoin="round"
+    />
+    <!-- text lines -->
+    <g fill="none" stroke="var(--line)" stroke-linecap="round" stroke-width="12">
+      <line x1="88" y1="120" x2="248" y2="120" />
+      <line x1="88" y1="164" x2="220" y2="164" />
+      <line x1="88" y1="208" x2="248" y2="208" />
+      <line x1="88" y1="252" x2="220" y2="252" />
+    </g>
+
+    <!-- small red X (fraud) -->
+    <g transform="translate(140,300)">
+      <line x1="-10" y1="-10" x2="10" y2="10" stroke="var(--x-red)" stroke-width="14" stroke-linecap="round"/>
+      <line x1="-10" y1="10" x2="10" y2="-10" stroke="var(--x-red)" stroke-width="14" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Magnifying glass on right (lens overlaps document) -->
+  <g transform="translate(200,160)">
+    <!-- subtle glass shadow circle behind lens -->
+    <circle cx="160" cy="160" r="120" fill="var(--glass-shadow)" opacity="0.12" />
+
+    <!-- lens circle -->
+    <circle
+      cx="160"
+      cy="160"
+      r="100"
+      fill="#ffffff"
+      stroke="var(--stroke)"
+      stroke-width="14"
+    />
+
+    <!-- handle -->
+    <g transform="translate(235,235) rotate(30)">
+      <rect x="0" y="0" width="90" height="30" rx="8" fill="#47535a" />
+      <rect x="6" y="6" width="78" height="18" rx="6" fill="#6a7a80" />
+    </g>
+
+    <!-- Shield inside lens -->
+    <g transform="translate(120,92)"

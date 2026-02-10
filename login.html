@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Job Detector</title>
+    <style>
+        /* Root and fonts */
+        :root{
+            --bg1: #0f0420; 	 	/* very dark purple */
+            --bg2: #23123a; 	 	/* dark purple */
+            --accent: #6ce3ff; 	/* cyan-ish glow */
+            --button: #39c1ff; 	/* button blue */
+            --muted: #9aa3b2;
+            --card: rgba(255,255,255,0.03);
+        }
+
+        /* Base */
+        * { box-sizing: border-box; }
+
+        /* ---------------------------------------------------------------------- */
+        /* FIXED BODY STYLE (FOR TOP-TO-BOTTOM LAYOUT) */
+        /* ---------------------------------------------------------------------- */
+        body.dark-bg {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #e8eef8;
+            
+            background-color: var(--bg1);
+            background-image: 
+                url('../static/img/binary_grid.jpg'), 
+                linear-gradient(180deg, var(--bg1), var(--bg2));
+            
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            
+            min-height: 100vh;
+            display: flex; /* Flex to control footer position */
+            flex-direction: column; /* Stack content vertically */
+            
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* CENTERING WRAPPER (To align form between navbar and footer) */
+        /* ---------------------------------------------------------------------- */
+        .centered-page-content {
+            flex-grow: 1; /* Pushes footer down */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* LOGIN CONTAINER */
+        /* ---------------------------------------------------------------------- */
+        .login-container, .signup-container {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 10;
+            color: #e8eef8; 
+        }
+        .login-container h1, .signup-container h1 { color: var(--accent); }
+        .login-container label, .signup-container label { color: #dfe9f5; }
+
+        /* Top centered page title */
+        .top-title {
+            text-align:center;
+            font-weight:700;
+            font-size:2.2rem;
+            padding:14px 10px 0 10px;
+            color:#ffffff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 40px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .navbar.small { padding:12px 30px; }
+
+        .nav-left { display:flex; align-items:center; gap:14px; }
+        .logo { height:40px; width:auto; }
+        .brand { font-weight:700; letter-spacing:1px; font-size:1rem; color:#ffffff; }
+        .brand-title {
+            font-weight:700;
+            letter-spacing:0.5px;
+            font-size:1.95rem;
+            color:#ffffff;
+            position:absolute;
+            left:50%;
+            transform:translateX(-50%);
+            text-align:center;
+        }
+
+        .nav-links { list-style:none; display:flex; gap:14px; align-items:center; margin:0; padding:0; }
+        .nav-links a { color:rgba(255,255,255,0.85); text-decoration:none; font-weight:500; }
+        .btn { background:var(--button); color:#ffffff; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; transition: all 0.2s ease-in-out; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(57,193,255,0.12); }
+        .btn-outline { background: transparent; border:1px solid rgba(255,255,255,0.08); color: #dfe9f5; padding:8px 12px; border-radius:10px; transition: all 0.2s ease-in-out; }
+
+        /* form styles */
+        .job-form label { display: block; text-align: left; margin-bottom: 5px; }
+        .job-form input[type="text"], .job-form textarea, .job-form select, 
+        .job-form input[type="email"], .job-form input[type="password"], .job-form input[type="url"] {
+            width:100%;
+            padding:12px 14px;
+            border-radius:8px;
+            background: rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.2);
+            color:#ffffff;
+            margin-bottom:12px;
+            font-size:1rem;
+        }
+        .helper { font-size:0.8rem; color:rgba(255,255,255,0.55); margin-top:8px; }
+        .toast {
+            background: linear-gradient(90deg, rgba(60,158,255,0.1), rgba(108,227,255,0.06));
+            color: #eaffff;
+            padding:12px 18px;
+            border-radius:10px;
+            border:1px solid rgba(108,227,255,0.12);
+            box-shadow: 0 12px 40px rgba(57,193,255,0.08);
+            position:static;
+        }
+        .submit { margin-top:6px; padding:12px 20px; }
+
+
+        /* RESULTS PAGE */
+        .result-page { padding:60px 6%; display:flex; justify-content:center; align-items:center; min-height:60vh; }
+        /* ... (Rest of result-page and analysis styles kept for completeness) ... */
+        
+        footer { 
+            padding:22px; 
+            text-align:center; 
+            color:rgba(255,255,255,0.6); 
+            border-top:1px solid rgba(255,255,255,0.03); 
+            width: 100%;
+        }
+
+        /* layouts for smaller screens */
+        @media (max-width:900px) {
+            .navbar { padding:12px 20px; }
+        }
+    </style>
+</head>
+<body class="dark-bg">
+
+    <div class="navbar small">
+        <div class="nav-left">
+            <a href="{{ url_for('home') }}" class="brand">Job Detector</a>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('signup') }}" class="btn-outline">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="centered-page-content">
+        <div class="login-container">
+            <h1 style="color:var(--accent); margin-bottom: 20px;">Log In</h1>
+            
+            {% if login_msg %} 
+                <p class="toast" style="margin-bottom:20px;">{{ login_msg }}</p> 
+            {% endif %}
+            
+            <form action="{{ url_for('log_in') }}" method="POST" class="job-form">
+                <label for="username_or_email" style="color:#fff;">Username or Email</label>
+                <input type="text" id="username_or_email" name="username_or_email" required autofocus>
+                
+                <label for="password" style="color:#fff;">Password</label>
+                <input type="password" id="password" name="password" required>
+                
+                <button type="submit" class="btn submit">Log In</button>
+            </form>
+            
+            <p class="helper" style="margin-top:20px;">
+                New user? <a href="{{ url_for('signup') }}" style="color:var(--accent);">Create an Account</a>
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; {{ current_year }} Fake Job Post Detector.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job URL Analyzer</title>
+    <style>
+        /* Root and fonts */
+        :root{
+            --bg1: #0f0420; 	 	/* very dark purple */
+            --bg2: #23123a; 	 	/* dark purple */
+            --accent: #6ce3ff; 	/* cyan-ish glow */
+            --button: #39c1ff; 	/* button blue */
+            --muted: #9aa3b2;
+            --card: rgba(255,255,255,0.03);
+        }
+
+        /* Base */
+        * { box-sizing: border-box; }
+
+        /* ---------------------------------------------------------------------- */
+        /* FIXED BODY STYLE: Ensures top-to-bottom document flow and pushes footer down */
+        /* ---------------------------------------------------------------------- */
+        body.dark-bg {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #e8eef8;
+            
+            background-color: var(--bg1); 
+            background-image: 
+                url('../static/img/binary_grid.jpg'), 
+                linear-gradient(180deg, var(--bg1), var(--bg2)); 
+            
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* FIX: Makes body a flex container to stack items */
+            
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* CENTERING WRAPPER: Takes all vertical space and centers its content */
+        /* ---------------------------------------------------------------------- */
+        .centered-page-content {
+            flex-grow: 1; /* FIX: This is the key! It makes the wrapper fill all available space */
+            display: flex;
+            justify-content: center;
+            align-items: center; /* FIX: Vertically centers the analyzer-card */
+            padding: 20px;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* ANALYZER CARD (The centered container) */
+        /* ---------------------------------------------------------------------- */
+        .analyzer-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            z-index: 10;
+        }
+        .analyzer-card h1 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .analyzer-card p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+        }
+        .message-box {
+            background: linear-gradient(90deg, rgba(60,158,255,0.1), rgba(108,227,255,0.06));
+            color: #eaffff;
+            padding:12px 18px;
+            border-radius:10px;
+            border:1px solid rgba(108,227,255,0.12);
+            box-shadow: 0 12px 40px rgba(57,193,255,0.08);
+            margin-bottom: 20px;
+        }
+        /* Style for the form elements */
+        .job-form label { display: block; text-align: left; margin-bottom: 5px; color: #dfe9f5; font-weight: 600; }
+        .job-form input[type="url"] {
+            width:100%;
+            padding:12px 14px;
+            border-radius:8px;
+            background: rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.2);
+            color:#ffffff;
+            margin-bottom:12px;
+            font-size:1rem;
+        }
+        .btn { background:var(--button); color:#ffffff; padding:12px 20px; border-radius:10px; border:none; cursor:pointer; font-weight:700; transition: all 0.2s ease-in-out; width: 100%; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(57,193,255,0.12); }
+        .helper-link { margin-top: 25px; }
+        .helper-link a { color: var(--muted); text-decoration: none; font-weight: 500; }
+        .helper-link a:hover { color: var(--accent); }
+
+        /* NAVBAR */
+        .navbar {
+            display:flex; justify-content:space-between; align-items:center; padding:18px 40px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+            border-bottom: 1px solid rgba(255,255,255,0.03); position: sticky; top: 0; z-index: 40;
+        }
+        .navbar.small { padding:12px 30px; }
+        .brand { font-weight:700; letter-spacing:1px; font-size:1rem; color:#ffffff; }
+        .nav-links a { color:rgba(255,255,255,0.85); text-decoration:none; font-weight:500; }
+
+        /* FOOTER */
+        footer { 
+            padding:22px; 
+            text-align:center; 
+            color:rgba(255,255,255,0.6); 
+            border-top:1px solid rgba(255,255,255,0.03); 
+            width: 100%;
+            margin-top: auto; /* Ensures footer sticks to the bottom */
+        }
+    </style>
+</head>
+<body class="dark-bg">
+
+    <div class="navbar small">
+        <div class="nav-left">
+            <a href="{{ url_for('home') }}" class="brand">Job Detector</a>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('about') }}">About</a>
+        </div>
+    </div>
+    
+    <div class="centered-page-content">
+        <div class="analyzer-card">
+            <h1>URL Analysis Tool 🔍</h1>
+            
+            {% if login_msg %} 
+                <div class="message-box">{{ login_msg }}</div> 
+            {% else %}
+                <p class="instruction-text">Paste the job post URL below to begin the automatic scam analysis.</p>
+            {% endif %}
+            
+            <div class="url-input-section">
+                <form action="{{ url_for('scrape_predict') }}" method="POST" class="job-form">
+                    <div class="form-group">
+                        <label for="job_url">Job Post URL (e.g., LinkedIn, Indeed):</label>
+                        <input type="url" id="job_url" name="job_url" placeholder="https://www.linkedin.com/jobs/view/..." required>
+                    </div>
+                    <button type="submit" class="btn">Scrape & Predict</button>
+                </form>
+            </div>
+            
+            <p class="helper-link"><a href="{{ url_for('home') }}">Logout / Back to Home</a></p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; {{ current_year }} Fake Job Post Detector. All rights reserved.
+    </footer>
+
+</body>
+</html>

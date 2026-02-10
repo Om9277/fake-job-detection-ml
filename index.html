@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Job Post Detector</title>
+    <style>
+        /* Root and fonts */
+        :root{
+            --bg1: #0f0420; 	 	/* very dark purple */
+            --bg2: #23123a; 	 	/* dark purple */
+            --accent: #6ce3ff; 	/* cyan-ish glow */
+            --button: #39c1ff; 	/* button blue */
+            --muted: #9aa3b2;
+            --card: rgba(255,255,255,0.03);
+        }
+
+        /* Base */
+        * { box-sizing: border-box; }
+
+        /* ---------------------------------------------------------------------- */
+        /* FIXED BODY STYLE: Ensures top-to-bottom document flow */
+        /* ---------------------------------------------------------------------- */
+        body.dark-bg {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #e8eef8;
+            
+            /* 1. BACKGROUND IMAGE & GRADIENT */
+            background-color: var(--bg1); 
+            background-image: 
+                url('../static/img/binary_grid.jpg'), 
+                linear-gradient(180deg, var(--bg1), var(--bg2)); 
+            
+            /* 2. IMAGE PROPERTIES */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            
+            /* 3. LAYOUT: Stacks elements vertically and ensures full height */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* Stacks header, content, and footer */
+            
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* ---------------------------------------------------------------------- */
+        /* NEW: Wrapper to center and constrain content horizontally */
+        /* ---------------------------------------------------------------------- */
+        .page-center {
+            max-width: 1200px; /* Max content width */
+            width: 100%;
+            margin: 0 auto; /* CENTERS content horizontally */
+            flex-grow: 1; /* Pushes the footer down */
+        }
+        
+        /* Top centered page title */
+        .top-title {
+            text-align:center;
+            font-weight:700;
+            font-size:2.2rem;
+            padding:14px 10px 0 10px;
+            color:#ffffff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 40px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .navbar.small { padding:12px 30px; }
+
+        .nav-left { display:flex; align-items:center; gap:14px; }
+        .logo { height:40px; width:auto; }
+        .brand { font-weight:700; letter-spacing:1px; font-size:1rem; color:#ffffff; }
+        .brand-title {
+            font-weight:700;
+            letter-spacing:0.5px;
+            font-size:1.95rem;
+            color:#ffffff;
+            position:absolute;
+            left:50%;
+            transform:translateX(-50%);
+            text-align:center;
+        }
+
+        .nav-links { list-style:none; display:flex; gap:14px; align-items:center; margin:0; padding:0; }
+        .nav-links a { color:rgba(255,255,255,0.85); text-decoration:none; font-weight:500; }
+        .btn { background:var(--button); color:#ffffff; padding:10px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; transition: all 0.2s ease-in-out; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(57,193,255,0.12); }
+        .btn-outline { background: transparent; border:1px solid rgba(255,255,255,0.08); color: #dfe9f5; padding:8px 12px; border-radius:10px; transition: all 0.2s ease-in-out; }
+
+        /* HERO */
+        .hero {
+            display:flex;
+            align-items:center;
+            justify-content:center; /* FIX: Changed to center the whole row content */
+            padding:64px 6%;
+            gap:30px;
+        }
+        .hero-left { 
+            flex:1.1; 
+            max-width:720px; 
+            text-align: center; /* FIX: Centers text inside the left column */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centers items like the action buttons */
+        }
+        .hero-right { flex:0.9; display:flex; align-items:center; justify-content:center; }
+
+        .hero-left h1 {
+            font-size:2.3rem;
+            margin:0 0 6px 0;
+            line-height:1.0;
+            font-weight:700;
+            color: #f7fbff;
+        }
+        .hero-left .accent { color: var(--accent); }
+
+        .hero-sub { color: rgba(255,255,255,0.75); margin-bottom:18px; font-size:1.2rem; }
+        
+        /* FIX: Ensure action buttons stay centered horizontally */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+
+        /* stylized glowing card on right */
+        .glow-card {
+            width:320px;
+            height:240px;
+            border-radius:20px;
+            position:relative;
+            background: radial-gradient(ellipse at center, rgba(108,227,255,0.06), rgba(255,255,255,0.01));
+            box-shadow: 0 20px 60px rgba(7,10,20,0.6), inset 0 0 40px rgba(108,227,255,0.02);
+        }
+        .circle-big {
+            position:absolute; left:50%; top:36%; transform:translate(-50%,-50%);
+            width:120px; height:120px; border-radius:50%;
+            background: linear-gradient(180deg, rgba(108,227,255,0.12), rgba(57,193,255,0.08));
+            box-shadow: 0 12px 40px rgba(57,193,255,0.18);
+        }
+        .chip { width:60px; height:36px; border-radius:8px; position:absolute; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+        .chip-1 { left:18%; top:18%; transform: rotate(-8deg); }
+        .chip-2 { right:14%; top:18%; transform: rotate(6deg); }
+        .chip-3 { left:24%; bottom:10%; transform: rotate(3deg); }
+
+        /* features */
+        .features { 
+            padding:100px 6%;
+            text-align:center; 
+        }
+        .features h2 { color:var(--accent); margin-bottom:22px; }
+        .features-grid { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
+        .feature-card { background: rgba(255,255,255,0.02); padding:20px; border-radius:12px; width:260px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .feature-card h3 { margin-top:0; color:#fff; }
+
+        /* footer */
+        footer { 
+            padding:22px; 
+            text-align:center; 
+            color:rgba(255,255,255,0.6); 
+            border-top:1px solid rgba(255,255,255,0.03); 
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* layouts for smaller screens */
+        @media (max-width:900px) {
+            .hero { flex-direction:column; padding:36px 6%;}
+            .hero-left h1 { font-size:2.2rem; text-align:center; }
+            .hero-right { margin-top:20px; }
+            .row { flex-direction:column; }
+            .nav-links { display:flex; gap:8px; }
+        }
+    </style>
+</head>
+<body class="dark-bg">
+    <div class="navbar">
+        <div class="nav-left">
+            <span class="brand">Job Detector</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('log_in') }}" class="btn">Log In</a>
+            <a href="{{ url_for('signup') }}" class="btn-outline">Sign Up</a>
+        </div>
+    </div>
+    
+    <div class="page-center">
+        <div class="hero">
+            <div class="hero-left">
+                <h1>
+                    Protect Your Career. <span class="accent">Detect Job Scams.</span>
+                </h1>
+                <p class="hero-sub">
+                    Our advanced heuristic and web scraping tool analyzes job postings instantly, securing your search from fraudulent listings.
+                </p>
+                <div class="action-buttons">
+                    <a href="{{ url_for('log_in') }}" class="btn">Start Analysis</a>
+                    <a href="{{ url_for('about') }}" class="btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="glow-card">
+                    <div class="circle-big"></div>
+                    <div class="chip chip-1"></div>
+                    <div class="chip chip-2"></div>
+                    <div class="chip chip-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card"><h3>Targeted Web Scraping</h3><p>Extracts only the critical text from sites like LinkedIn.</p></div>
+                <div class="feature-card"><h3>Heuristic Scoring</h3><p>Identifies suspicious keywords, red flags, and low-quality posts.</p></div>
+                <div class="feature-card"><h3>Secure User Auth</h3><p>Protects your data using file-based storage and user validation.</p></div>
+            </div>
+        </div>
+    </div> <footer>
+        &copy; {{ current_year }} Fake Job Post Detector. All rights reserved.
+    </footer>
+
+</body>
+</html>

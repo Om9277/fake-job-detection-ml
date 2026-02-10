@@ -1,0 +1,14 @@
+flask
+pandas
+numpy
+scikit-learn
+nltk
+spacy
+textblob
+xgboost
+lightgbm
+matplotlib
+seaborn
+plotly
+psycopg[binary]==3.1.18
+Flask-Bcrypt==1.0.1
